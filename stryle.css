@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Montserrat", sans-serif;
+
+}
+
+:root {
+    --whiteTitle: rgba(255, 255, 255, 0.9);
+    --whiteText: rgba(255, 255, 255, 0.6);
+}
+
+body {
+    background-color: #191C1F;
+    color: var(--whiteTitle);
+}
+p{
+    color: var(--whiteText);
+    font-size: .9vw;
+}
+
+h2{
+    color: var(--whiteTitle);
+}
+
+p, h2{
+    transition: all 2s;
+    opacity: 0;
+}
+
+h2{
+    transform: translatex(-40px);
+}
+
+p{
+    transform: translateY(-20px);
+}
+
+.iButton, .sButton{
+    opacity: 0;
+    transition: all .3s; 
+}
+
+/*------------------animação---------------*/
+
+h2.active{
+    opacity: 1;
+    transform: translatex(0px);
+}
+p.active{
+    opacity: 1;
+    transform: translateY(0px);
+}
+.sButton.active, .iButton.active{
+    opacity: 1;
+   
+    
+   
+}
+
+/*-------------------------------------------*/
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    position: absolute;
+    padding-top: 60px;
+    z-index: 999;
+    padding-left: 5%;
+    padding-right: 5%;
+}
+
+
+
+.icones {
+    display: flex;
+    align-items: center;
+    gap: 8%;
+    justify-content: center;
+}
+
+.icones :first-child{
+    width: 2vw;
+}
+
+.icones :nth-child(2){
+    padding-bottom: 10px;
+    width: 3vw;
+}
+
+.icones :last-child{
+    width: 4vw;
+    cursor: pointer;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    flex-direction: column;
+    position: relative;
+}
+
+.slider {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+}
+
+.slide {
+    display: flex;
+    
+    background-image: url(img/lula.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100vh;
+    width: 100%;
+    align-items: center;
+    padding: 0 8%;
+    z-index: -10;
+    position: absolute;
+    opacity: 0;
+    transition: all .5s;
+}
+
+
+
+.slide.dois{
+    background-image: url(img/pinguin.jpg);
+    position: absolute;
+    z-index: -10;
+}
+.slide.tres{
+    background-image: url(img/tubarao.jpg);
+    position: absolute;
+    z-index: -10;
+}
+
+.slide.quatro{
+    background-image: url(img/urso-polar.jpg);
+    position: absolute;
+    z-index: -10;
+}
+
+.slide.active{
+    z-index: 2;
+    opacity: 1;
+}
+
+
+.slideContent{
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+}
+
+.slideContent h2{
+    font-weight: 800;
+    font-size: 4vw;
+}
+
+.slideContent h2:nth-child(2){
+    text-align: right;
+    font-size: 1.6vw;
+    font-weight: 500;
+    padding-right: 30px;
+}
+
+.slideContent p{
+    padding: 1.2vw 0 1.6vw;
+}
+
+button{
+    border-radius: 32px;
+    border-style: none;
+    outline: none;
+    padding: 16px 32px 16px 32px;
+    transition: all .3s;
+    cursor: pointer;
+    background-color: #dedededc;
+}
+
+button:hover{
+    transform: scale(105%);
+    box-shadow:  0px 0px 10px -3px rgba(255, 255, 255, 0.74);
+}
+
+button:active{
+    transform: scale(100%);
+    
+}
+
+.divButton{
+    display: flex;
+    gap: 5%;
+}
+
+.sButton{
+    background-color: #dedede00;
+     border: 1px solid rgba(255, 255, 255, 0.685);
+    color: var(--whiteTitle);
+
+}
+
+.navigation{
+    position: absolute;
+    z-index: 999;
+    display: flex;
+    bottom: 8%;
+    justify-content: space-between;
+    padding: 0 4%;
+    width: 100%;
+    align-items: center;
+}
+
+.bullets{
+    display: flex;
+    gap: 6%;
+    width: 10%;
+    cursor: pointer;
+}
+
+.bullets li{
+    content: "";
+    background-color: #dedede;
+    width: 1.4vw;
+    height: .3vw;
+    list-style: none;
+    opacity: 60%;
+    transition: all .5s;
+    border-radius: 200px;
+}
+
+.bullets li:hover:not(li.active){
+    opacity: .8;
+}
+
+
+.bullets li.active{
+    opacity: 100%;
+    size: 100%;
+    transform: scale(110%);
+}
+
+.navButton{
+    display: flex;
+    gap: 2%;
+    width: 50%;
+    justify-content: end;
+    border-radius: 100%;
+    
+}
+
+.navButton button{
+    width: 3vw;
+   height: 3vw;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   opacity: 1;
+}
+
+
+
+
+
+
